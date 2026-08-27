@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGE X Gaming</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #07070c;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            height: 70px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 7, 12, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222233;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00f7ff;
+            text-shadow: 0 0 15px #00f7ff;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding: 150px 8% 80px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 30%, #39106b, transparent 35%),
+                radial-gradient(circle at 20% 80%, #003f50, transparent 30%),
+                #07070c;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 2px solid rgba(0,247,255,0.15);
+            border-radius: 50%;
+            right: -150px;
+            top: 100px;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .small-text {
+            color: #00f7ff;
+            letter-spacing: 5px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(50px, 8vw, 100px);
+            line-height: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #00f7ff;
+            text-shadow:
+                0 0 10px #00f7ff,
+                0 0 30px #00f7ff;
+        }
+
+        .hero p {
+            color: #aaa;
+            max-width: 600px;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            background: #00f7ff;
+            color: #050509;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0,247,255,0.7);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px rgba(0,247,255,1);
+        }
+
+        /* GENERAL */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: #00f7ff;
+        }
+
+        /* GAMES */
+        .games {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .game-card {
+            background: #101019;
+            border: 1px solid #29293b;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: #00f7ff;
+            box-shadow: 0 0 30px rgba(0,247,255,0.2);
+        }
+
+        .game-image {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            background:
+                linear-gradient(135deg, #161642, #35106b);
+        }
+
+        .game-info {
+            padding: 25px;
+        }
+
+        .game-info h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .game-info p {
+            color: #999;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .play-btn {
+            padding: 11px 22px;
+            border: none;
+            border-radius: 5px;
+            background: #00f7ff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00f7ff;
+        }
+
+        /* LEADERBOARD */
+        .leaderboard {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .player {
+            display: grid;
+            grid-template-columns: 70px 1fr 150px;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 12px;
+            background: #101019;
+            border: 1px solid #252537;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .player:hover {
+            transform: translateX(8px);
+            border-color: #00f7ff;
+        }
+
+        .rank {
+            color: #00f7ff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .score {
+            color: #ffd000;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 30px;
+            background: #101019;
+            border: 1px solid #29293b;
+            border-radius: 10px;
+        }
+
+        .stat h2 {
+            font-size: 40px;
+            color: #00f7ff;
+        }
+
+        .stat p {
+            color: #888;
+            margin-top: 8px;
+        }
+
+        /* JOIN */
+        .join {
+            text-align: center;
+            background:
+                radial-gradient(circle, #1a1450, transparent 60%),
+                #0b0b12;
+        }
+
+        .join h2 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .join p {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: #040407;
+            color: #666;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #101019;
+            border: 1px solid #00f7ff;
+            padding: 18px 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,247,255,0.3);
+            transform: translateX(150%);
+            transition: 0.4s;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* MOBILE */
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 130px 5% 70px;
+            }
+
+            section {
+                padding: 70px 5%;
+            }
+
+            .games {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .player {
+                grid-template-columns: 50px 1fr 100px;
+                font-size: 14px;
+            }
+
+            .score {
+                font-size: 12px;
+            }
+
+            .join h2 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">RAGE X</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#leaderboard">Rank</a></li>
+            <li><a href="#join">Join</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="small-text">WELCOME GAMER</div>
+
+            <h1>
+                ENTER THE
+                <span>BATTLE</span>
+            </h1>
+
+            <p>
+                Welcome to RAGE X Gaming.
+                Discover new games, compete with players,
+                climb the leaderboard and become a legend.
+            </p>
+
+            <a href="#games" class="btn">
+                EXPLORE GAMES
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- GAMES -->
+    <section id="games">
+
+        <h2 class="section-title">
+            FEATURED <span>GAMES</span>
+        </h2>
+
+        <div class="games">
+
+            <div class="game-card">
+
+                <div class="game-image">
+                    🎯
+                </div>
+
+                <div class="game-info">
+                    <h3>Cyber Strike</h3>
+
+                    <p>
+                        Enter a futuristic battlefield
+                        and dominate your enemies.
+                    </p>
+
+                    <button class="play-btn"
+                        onclick="playGame('Cyber Strike')">
+                        PLAY NOW
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="game-card">
+
+                <div class="game-image">
+                    🏎️
+                </div>
+
+                <div class="game-info">
+                    <h3>Speed Rush</h3>
+
+                    <p>
+                        Race at insane speeds and
+                        become the fastest driver.
+                    </p>
+
+                    <button class="play-btn"
+                        onclick="playGame('Speed Rush')">
+                        PLAY NOW
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="game-card">
+
+                <div class="game-image">
+                    ⚔️
+                </div>
+
+                <div class="game-info">
+                    <h3>Shadow Warrior</h3>
+
+                    <p>
+                        Fight your way through the arena
+                        and defeat your opponents.
+                    </p>
+
+                    <button class="play-btn"
+                        onclick="playGame('Shadow Warrior')">
+                        PLAY NOW
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboard">
+
+        <h2 class="section-title">
+            🏆 <span>LEADERBOARD</span>
+        </h2>
+
+        <div class="leaderboard">
+
+            <div class="player">
+                <div class="rank">#1</div>
+                <div>⚡ ShadowX</div>
+                <div class="score">98,450 XP</div>
+            </div>
+
+            <div class="player">
+                <div class="rank">#2</div>
+                <div>🔥 DarkHunter</div>
+                <div class="score">91,230 XP</div>
+            </div>
+
+            <div class="player">
+                <div class="rank">#3</div>
+                <div>👑 GhostPro</div>
+                <div class="score">87,600 XP</div>
+            </div>
+
+            <div class="player">
+                <div class="rank">#4</div>
+                <div>💀 KillerBoy</div>
+                <div class="score">82,100 XP</div>
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+        <div class="stats">
+
+            <div class="stat">
+                <h2>10K+</h2>
+                <p>Players</p>
+            </div>
+
+            <div class="stat">
+                <h2>50+</h2>
+                <p>Games</p>
+            </div>
+
+            <div class="stat">
+                <h2>24/7</h2>
+                <p>Gaming</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOIN -->
+    <section class="join" id="join">
+
+        <h2>READY TO PLAY?</h2>
+
+        <p>
+            Join RAGE X and start your gaming journey.
+        </p>
+
+        <button class="btn" onclick="joinGame()">
+            JOIN RAGE X
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 RAGE X Gaming | Made for Gamers 🎮
+    </footer>
+
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function showToast(message) {
+
+            const toast = document.getElementById("toast");
+
+            toast.innerText = message;
+
+            toast.classList.add("show");
+
+            setTimeout(function() {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
+
+        function playGame(gameName) {
+
+            showToast("🎮 Loading " + gameName + "...");
+
+        }
+
+
+        function joinGame() {
+
+            showToast("🔥 Welcome to RAGE X! You're in!");
+
+        }
+
+
+        /* Simple keyboard effect */
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                console.log("Gamer mode activated!");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
